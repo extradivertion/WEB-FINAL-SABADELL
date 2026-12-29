@@ -101,27 +101,28 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
         ? document.referrer.replace(/^https?:\/\//, "").split("/")[0]
         : "Directo";
 
-    const payload = new FormData();
-
-    payload.append("Nombre", formData.name);
-    payload.append("Teléfono", formData.phone);
-    payload.append("Email", formData.email || "No lo ha dejado");
-    payload.append("Evento", formData.eventType);
-    payload.append("Fecha", fecha);
-    payload.append("Lugar", ubicacion);
-    payload.append("Invitados", formData.guests || "No indicado");
-    payload.append("Duración", formData.hours || "No indicado");
-    payload.append("Espacio", formData.venueType || "No indicado");
-    payload.append("Detalles", formData.details || "Nada más");
-    payload.append("Página", pageLabel);
-    payload.append("Origen", origen);
-    // GCLID para importar en Google Ads los leads que acaben reservando. Solo
-    // viaja si la persona ha aceptado las cookies.
-    payload.append(
-      "GCLID",
-      getGclidForForm() || (cameFromGoogleAds() ? "Sin consentimiento de cookies" : "No viene de un anuncio")
-    );
-    payload.append("Enlace", window.location.href);
+    // Campos del correo, en el orden en que salen
+    const campos: [string, string][] = [
+      ["Nombre", formData.name],
+      ["Teléfono", formData.phone],
+      ["Email", formData.email || "No lo ha dejado"],
+      ["Evento", formData.eventType],
+      ["Fecha", fecha],
+      ["Lugar", ubicacion],
+      ["Invitados", formData.guests || "No indicado"],
+      ["Duración", formData.hours || "No indicado"],
+      ["Espacio", formData.venueType || "No indicado"],
+      ["Detalles", formData.details || "Nada más"],
+      ["Página", pageLabel],
+      ["Origen", origen],
+      // GCLID para importar en Google Ads los leads que acaben reservando. Solo
+      // viaja si la persona ha aceptado las cookies.
+      [
+        "GCLID",
+        getGclidForForm() || (cameFromGoogleAds() ? "Sin consentimiento de cookies" : "No viene de un anuncio"),
+      ],
+      ["Enlace", window.location.href],
+    ];
 
     // Asunto con lo esencial, para identificarlo desde la bandeja de entrada
     const asunto = [
@@ -132,31 +133,46 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
     ]
       .filter(Boolean)
       .join(" ");
+    const replyTo = formData.email.trim();
 
-    payload.append("_subject", `Presupuesto: ${asunto}`);
-    if (formData.email.trim()) {
+    // Web3Forms es el servicio principal. "email" es un nombre reservado allí
+    // (lo usa como responder a), así que el campo va como "Correo".
+    const web3formsPayload = new FormData();
+    web3formsPayload.append("access_key", BUSINESS.web3formsAccessKey);
+    web3formsPayload.append("subject", `Presupuesto: ${asunto}`);
+    web3formsPayload.append("from_name", "Web Extradivertion");
+    if (replyTo) web3formsPayload.append("replyto", replyTo);
+    campos.forEach(([nombre, valor]) => web3formsPayload.append(nombre === "Email" ? "Correo" : nombre, valor));
+
+    // FormSubmit queda de reserva por si Web3Forms falla.
+    // FormSubmit sustituye los espacios del nombre del campo por guiones bajos,
+    // asi que cada etiqueta va en una sola palabra para que la tabla quede limpia.
+    const formSubmitPayload = new FormData();
+    campos.forEach(([nombre, valor]) => formSubmitPayload.append(nombre, valor));
+    formSubmitPayload.append("_subject", `Presupuesto: ${asunto}`);
+    if (replyTo) {
       // Solo si lo han dejado: un _replyto vacio hace fallar el envio.
-      payload.append("_replyto", formData.email.trim());
+      formSubmitPayload.append("_replyto", replyTo);
     }
-    payload.append("_template", "table");
-    payload.append("_captcha", "false");
-    payload.append("_url", `${BUSINESS.siteUrl}/`);
+    formSubmitPayload.append("_template", "table");
+    formSubmitPayload.append("_captcha", "false");
+    formSubmitPayload.append("_url", `${BUSINESS.siteUrl}/`);
 
-    try {
-      const response = await fetch(BUSINESS.formSubmitAction, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: payload,
-      });
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(errorText || "No se pudo enviar la solicitud");
-      }
-
+    const enviar = async (url: string, body: FormData) => {
+      const response = await fetch(url, { method: "POST", headers: { Accept: "application/json" }, body });
+      if (!response.ok) throw new Error(`${url} respondió ${response.status}`);
       const result = await response.json();
       if (result?.success !== true && result?.success !== "true") {
-        throw new Error("No se pudo enviar la solicitud");
+        throw new Error(`${url}: ${result?.message || "sin éxito"}`);
+      }
+    };
+
+    try {
+      try {
+        await enviar(BUSINESS.web3formsAction, web3formsPayload);
+      } catch (errorPrincipal) {
+        console.error(errorPrincipal);
+        await enviar(BUSINESS.formSubmitAction, formSubmitPayload);
       }
 
       reportConversionAndRedirect(BUSINESS.thankYouPath);
