@@ -134,13 +134,20 @@ export const pageConfigs: PageConfig[] = [
     serviceIntro:
       "Servicio de DJ en Terrassa para fiestas privadas, eventos corporativos, cumpleaños y celebraciones a medida. Creamos una sesión adaptada al tipo de público, espacio y ambiente que buscas.",
     zoneParagraph1:
-      "En Terrassa trabajamos eventos donde la música, el sonido y el montaje tienen que estar cuidados. Preparamos la sesión según el tipo de celebración y las necesidades técnicas del espacio.",
+      "En Terrassa hemos puesto la música en celebraciones muy distintas: una fiesta de la Castanyada, un 50 cumpleaños con unos 40 invitados y la entrega de premios de un club deportivo, donde nos conectamos al sonido de la propia instalación. Cada evento pide un ritmo distinto y preparamos la sesión pensando en eso.",
     zoneParagraph2:
       "También cubrimos Sabadell, Matadepera, Rubí, Sant Cugat, Cerdanyola y otras zonas del Vallès Occidental.",
     formLocation: "Terrassa",
     footerLocationText: "Terrassa · Sabadell · Rubí · Vallès Occidental",
     areaServed: ["Terrassa", "Sabadell", "Matadepera", "Rubí", "Sant Cugat", "Cerdanyola", "Vallès Occidental"],
     pricingFaqQuestion: "¿Cuánto cuesta contratar un DJ para un evento en Terrassa?",
+    pageFaqs: [
+      {
+        question: "¿Habéis hecho eventos en Terrassa?",
+        answer:
+          "Sí. En Terrassa hemos hecho fiestas privadas, cumpleaños y una entrega de premios de un club deportivo. Si el espacio ya tiene equipo de sonido, nos podemos conectar a él.",
+      },
+    ],
     travelFaqQuestion: "¿Os desplazáis por Terrassa y alrededores?",
     travelFaqAnswer:
       "Sí. Cubrimos Terrassa, Matadepera, Rubí, Sant Cugat, Cerdanyola y el resto del Vallès Occidental. Cuéntanos dónde es el evento y revisamos disponibilidad.",
@@ -164,13 +171,25 @@ export const pageConfigs: PageConfig[] = [
     serviceIntro:
       "Servicio de DJ en Sant Cugat para fiestas privadas, eventos corporativos, cumpleaños y celebraciones a medida. Adaptamos la música, el equipo y el montaje al tipo de evento.",
     zoneParagraph1:
-      "En Sant Cugat trabajamos eventos privados y de empresa con una propuesta musical cuidada, pensada para crear ambiente sin que organizar la música sea complicado.",
+      "Sant Cugat y Valldoreix son una de las zonas donde más trabajamos: cumpleaños en casas y jardines, de 20 a 90 invitados, fiestas familiares, fiestas privadas de unas 50 personas y eventos de una comunidad con cientos de asistentes. Muchas de estas fiestas son en casa, así que adaptamos el montaje y el volumen al espacio y a los vecinos.",
     zoneParagraph2:
       "También cubrimos Rubí, Cerdanyola, Barcelona, Sabadell, Sant Quirze y otras zonas del Vallès Occidental.",
     formLocation: "Sant Cugat del Vallès",
     footerLocationText: "Sant Cugat · Rubí · Cerdanyola · Barcelona",
     areaServed: ["Sant Cugat del Vallès", "Rubí", "Cerdanyola", "Barcelona", "Sabadell", "Sant Quirze"],
     pricingFaqQuestion: "¿Cuánto cuesta contratar un DJ para un evento en Sant Cugat?",
+    pageFaqs: [
+      {
+        question: "¿Trabajáis también en Valldoreix, Mira-sol y Les Planes?",
+        answer:
+          "Sí. Hemos hecho varios cumpleaños y eventos en Valldoreix y en el centro de Sant Cugat, y cubrimos el resto del municipio sin problema.",
+      },
+      {
+        question: "¿Podéis poner música en una fiesta en casa o en un jardín?",
+        answer:
+          "Sí, es de lo que más hacemos en Sant Cugat. Antes del evento hablamos contigo del espacio y del horario para ajustar el montaje y el volumen.",
+      },
+    ],
     travelFaqQuestion: "¿Os desplazáis por Sant Cugat y alrededores?",
     travelFaqAnswer:
       "Sí. Trabajamos en Sant Cugat, Rubí, Cerdanyola, Barcelona, Sabadell y Sant Quirze. Escríbenos con la ubicación y revisamos disponibilidad y desplazamiento.",
@@ -224,13 +243,20 @@ export const pageConfigs: PageConfig[] = [
     serviceIntro:
       "Servicio de DJ en Cerdanyola del Vallès para fiestas privadas, eventos de empresa, celebraciones y formatos con público joven o mixto.",
     zoneParagraph1:
-      "En Cerdanyola adaptamos la música y el montaje al tipo de celebración, buscando que el evento tenga ritmo, buen ambiente y una organización sencilla.",
+      "En Cerdanyola hemos hecho fiestas como un 18 cumpleaños en la terraza de una casa, con 5 horas de música para unos 20 amigos. En fiestas con público joven preparamos la sesión con lo que se escucha ahora y dejamos hueco para las peticiones.",
     zoneParagraph2:
       "También cubrimos Barcelona, Sant Cugat, Ripollet, Barberà, Sabadell y Rubí.",
     formLocation: "Cerdanyola del Vallès",
     footerLocationText: "Cerdanyola · Sant Cugat · Barberà · Barcelona",
     areaServed: ["Cerdanyola del Vallès", "Barcelona", "Sant Cugat", "Ripollet", "Barberà", "Sabadell", "Rubí"],
     pricingFaqQuestion: "¿Cuánto cuesta contratar un DJ para un evento en Cerdanyola?",
+    pageFaqs: [
+      {
+        question: "¿Hacéis fiestas de 18 cumpleaños en Cerdanyola?",
+        answer:
+          "Sí, por ejemplo uno en la terraza de una casa. Antes de la fiesta nos pasas las canciones que no pueden faltar y las que no quieres oír.",
+      },
+    ],
     travelFaqQuestion: "¿Os desplazáis por Cerdanyola y alrededores?",
     travelFaqAnswer:
       "Sí. Trabajamos en Cerdanyola, Barcelona, Sant Cugat, Ripollet, Barberà, Sabadell y Rubí. Escríbenos con la ubicación y revisamos disponibilidad.",
