@@ -142,7 +142,11 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
     web3formsPayload.append("subject", `Presupuesto: ${asunto}`);
     web3formsPayload.append("from_name", "Web Extradivertion");
     if (replyTo) web3formsPayload.append("replyto", replyTo);
-    campos.forEach(([nombre, valor]) => web3formsPayload.append(nombre === "Email" ? "Correo" : nombre, valor));
+    // Web3Forms estropea las tildes en los nombres de campo (sale "TelÃ©fono"),
+    // así que ahí van sin tilde. Los valores sí llegan bien.
+    const nombreWeb3forms = (nombre: string) =>
+      nombre === "Email" ? "Correo" : nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    campos.forEach(([nombre, valor]) => web3formsPayload.append(nombreWeb3forms(nombre), valor));
 
     // FormSubmit queda de reserva por si Web3Forms falla.
     // FormSubmit sustituye los espacios del nombre del campo por guiones bajos,
