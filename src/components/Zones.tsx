@@ -29,6 +29,10 @@ export default function Zones({ pageConfig }: { pageConfig: PageConfig }) {
             </h2>
 
             <p className="mt-5 max-w-2xl text-[15px] leading-7 text-slate-600 md:text-lg md:leading-8">
+              {pageConfig.serviceIntro}
+            </p>
+
+            <p className="mt-3 max-w-2xl text-[15px] leading-7 text-slate-600 md:text-lg md:leading-8">
               {pageConfig.zoneParagraph1}
             </p>
 

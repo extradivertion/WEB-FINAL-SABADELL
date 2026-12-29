@@ -1,3 +1,5 @@
+import type { FaqItem } from "./content";
+
 export type PageConfig = {
   path: string;
   navLabel: string;
@@ -21,6 +23,8 @@ export type PageConfig = {
   pricingFaqQuestion: string;
   travelFaqQuestion: string;
   travelFaqAnswer: string;
+  /** Preguntas propias de esta página: van después de la del precio, para que cada página tenga texto suyo. */
+  pageFaqs?: FaqItem[];
 };
 
 export const pageConfigs: PageConfig[] = [
@@ -63,36 +67,23 @@ export const pageConfigs: PageConfig[] = [
     travelFaqQuestion: "¿Trabajáis fuera de Barcelona ciudad?",
     travelFaqAnswer:
       "Sí. Nos movemos habitualmente por todo el Vallès Occidental (Sabadell, Terrassa, Sant Cugat, Cerdanyola, Rubí, Barberà y Sant Quirze) y el área metropolitana de Barcelona. Escríbenos con tu ubicación y te confirmamos disponibilidad y desplazamiento.",
-  },
-  {
-    path: "/dj-eventos-barcelona",
-    navLabel: "Barcelona ciudad",
-    city: "Barcelona",
-    cityShort: "BCN",
-    heroLine1: "DJ para eventos",
-    heroLine2: "Barcelona",
-    heroSubtitle: "música que hará inolvidable tu evento en Barcelona",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
-    seoTitle: "DJ para eventos en Barcelona | Extradivertion",
-    seoDescription:
-      "DJ para eventos en Barcelona. Música, sonido e iluminación para fiestas privadas, empresas, discotecas, cumpleaños y celebraciones.",
-    ogDescription:
-      "Servicio DJ para eventos en Barcelona con música adaptada, sonido, cabina e iluminación para fiestas privadas y empresas.",
-    zoneHeadingMain: "Servicio DJ en Barcelona",
-    zoneHeadingHighlight: "y área metropolitana",
-    serviceIntro:
-      "Servicio de DJ en Barcelona para fiestas privadas, eventos corporativos, discotecas, cumpleaños y celebraciones a medida. Adaptamos la música, el equipo y el montaje al espacio y al público.",
-    zoneParagraph1:
-      "Trabajamos eventos en Barcelona con una propuesta musical cuidada, pensada para que el ambiente funcione desde el primer momento. Podemos incluir DJ profesional, sonido, cabina e iluminación según las necesidades del espacio.",
-    zoneParagraph2:
-      "También cubrimos zonas cercanas como L'Hospitalet, Badalona, Sant Cugat, Cerdanyola, Sabadell y Terrassa. Si tienes una fecha en mente, revisamos disponibilidad y montaje.",
-    formLocation: "Barcelona",
-    footerLocationText: "Barcelona · Área metropolitana · Vallès Occidental",
-    areaServed: ["Barcelona", "L'Hospitalet", "Badalona", "Sant Cugat", "Cerdanyola", "Sabadell", "Terrassa"],
-    pricingFaqQuestion: "¿Cuánto cuesta contratar un DJ para un evento en Barcelona?",
-    travelFaqQuestion: "¿Os desplazáis por el área metropolitana de Barcelona?",
-    travelFaqAnswer:
-      "Sí. Además de Barcelona ciudad trabajamos habitualmente en L'Hospitalet, Badalona, Sant Cugat, Cerdanyola, Sabadell y Terrassa. Cuéntanos la ubicación exacta y te confirmamos desplazamiento.",
+    pageFaqs: [
+      {
+        question: "¿Alquiláis la sala o el espacio para la fiesta?",
+        answer:
+          "No. Somos un servicio de DJ: vamos al sitio que tú elijas (casa, terraza, finca, masía, restaurante, local o sala de empresa) y nos encargamos de la música y el montaje. La reserva del espacio va aparte.",
+      },
+      {
+        question: "¿Cómo se reserva la fecha?",
+        answer:
+          "Cuando el presupuesto te encaja, bloqueamos la fecha con una señal. En fiestas particulares son 50 € y el resto se paga el día del evento. En eventos de empresa es una señal del 20 % por transferencia, con factura.",
+      },
+      {
+        question: "¿Qué tipo de eventos hacéis?",
+        answer:
+          "Bodas, cumpleaños (de 18, 40, 50 años…), fiestas privadas, comuniones, jubilaciones, tardeos, Nochevieja, cenas de Navidad de empresa, inauguraciones y fiestas en locales o discotecas.",
+      },
+    ],
   },
   {
     path: "/dj-eventos-sabadell",
@@ -363,6 +354,23 @@ export const pageConfigs: PageConfig[] = [
     travelFaqQuestion: "¿Podéis coordinaros con nuestra agencia de eventos o el espacio?",
     travelFaqAnswer:
       "Sí. Nos coordinamos con la agencia, el espacio o el equipo de catering para encajar horarios, sonido y necesidades técnicas sin fricciones el día del evento.",
+    pageFaqs: [
+      {
+        question: "¿Emitís factura a la empresa o a la agencia?",
+        answer:
+          "Sí. Facturamos a nombre de la empresa o de la agencia, con IVA. La reserva se confirma con una señal del 20 % por transferencia. Si necesitáis darnos de alta como proveedor o indicar un número de pedido, lo gestionamos.",
+      },
+      {
+        question: "¿Podéis usar el sonido y las luces del espacio?",
+        answer:
+          "Sí. Si la sala ya tiene equipo de sonido y técnico, nos conectamos a su mesa y llevamos solo la cabina. Si no lo tiene, llevamos el montaje completo.",
+      },
+      {
+        question: "¿Podéis presentar discursos, sorteos o entregas de premios?",
+        answer:
+          "Sí. Dejamos micrófono para discursos, sorteos o entregas de premios y coordinamos con vosotros el guion para que la música entre y salga en el momento justo.",
+      },
+    ],
   },
   {
     path: "/dj-fiestas-privadas-barcelona",
@@ -393,6 +401,23 @@ export const pageConfigs: PageConfig[] = [
     travelFaqQuestion: "¿Trabajáis en casas privadas y locales reservados?",
     travelFaqAnswer:
       "Sí. Trabajamos en casas privadas, locales, salas privadas, terrazas y espacios para eventos en Barcelona y alrededores. Antes del evento confirmamos acceso, horarios y potencia disponible.",
+    pageFaqs: [
+      {
+        question: "¿Qué tipo de fiestas privadas hacéis?",
+        answer:
+          "Cumpleaños, aniversarios, jubilaciones, comuniones, tardeos, cenas con amigos, Nochevieja y cualquier celebración familiar, en casa o en un local.",
+      },
+      {
+        question: "¿Podemos pedir canciones durante la fiesta?",
+        answer:
+          "Sí. Además de la lista que preparamos contigo antes, el DJ acepta peticiones durante la fiesta siempre que encajen con el ambiente de la pista.",
+      },
+      {
+        question: "¿Cómo se reserva la fecha?",
+        answer:
+          "Con una señal de 50 € por Bizum bloqueamos la fecha y el resto se paga el día del evento, cuando ya lo tienes todo montado.",
+      },
+    ],
   },
   {
     path: "/dj-cumpleanos-barcelona",
@@ -424,6 +449,23 @@ export const pageConfigs: PageConfig[] = [
     travelFaqQuestion: "¿Podéis venir a casa, a una finca o a un local?",
     travelFaqAnswer:
       "Sí. Montamos el equipo en casas, patios, terrazas, fincas, masías, restaurantes y locales de Barcelona y alrededores. No alquilamos salas. Antes de la fiesta confirmamos acceso, horarios, enchufes disponibles y si hay límite de volumen por los vecinos.",
+    pageFaqs: [
+      {
+        question: "¿Hacéis fiestas de 18 años?",
+        answer:
+          "Sí, son de las fiestas que más hacemos, igual que los 15, 30, 40, 50 o 60. La música cambia mucho según la edad: para un 18 manda el reggaeton y lo actual; para un 40 o un 50, los clásicos y el remember.",
+      },
+      {
+        question: "¿Cuántas horas de DJ necesito para un cumpleaños?",
+        answer:
+          "Para la parte de baile suelen ir bien 3 o 4 horas. Si antes hay cena o picoteo, se puede empezar con música más tranquila y subir el ritmo cuando arranca la fiesta.",
+      },
+      {
+        question: "¿Cómo se reserva el DJ para el cumpleaños?",
+        answer:
+          "Con una señal de 50 € por Bizum se bloquea la fecha, y el resto se paga el día de la fiesta.",
+      },
+    ],
   },
   {
     path: "/dj-bodas-barcelona",
@@ -454,6 +496,28 @@ export const pageConfigs: PageConfig[] = [
     travelFaqQuestion: "¿Coordináis la música con la finca o el espacio de la boda?",
     travelFaqAnswer:
       "Sí. Antes de la boda contactamos con el espacio o el wedding planner para confirmar horarios, potencia disponible y cualquier restricción de sonido del recinto.",
+    pageFaqs: [
+      {
+        question: "¿Qué partes de la boda cubre el DJ?",
+        answer:
+          "Lo más habitual es la fiesta después del banquete, y también podemos poner música durante el cóctel y la comida o cena. Nos decís el horario de la boda y ajustamos las horas de DJ a lo que necesitéis.",
+      },
+      {
+        question: "¿Podéis preparar la entrada, el primer baile y las sorpresas?",
+        answer:
+          "Sí. Antes de la boda repasamos con vosotros las canciones de los momentos clave (entrada, primer baile, tarta, sorpresas o vídeos) y el orden en que van, para que el día no tengáis que estar pendientes de nada.",
+      },
+      {
+        question: "¿Hay micrófono para discursos y lecturas?",
+        answer:
+          "Sí. Dejamos un micrófono preparado para discursos, lecturas o dedicatorias, y bajamos la música en el momento justo.",
+      },
+      {
+        question: "¿Con cuánta antelación conviene reservar el DJ de la boda?",
+        answer:
+          "Los sábados de mayo a octubre son las primeras fechas que se ocupan. Si ya tenéis fecha y espacio, consultadnos cuanto antes: la reserva se hace con una señal y el resto se paga el día de la boda.",
+      },
+    ],
   },
 ];
 
