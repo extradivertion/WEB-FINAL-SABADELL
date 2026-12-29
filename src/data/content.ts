@@ -3,7 +3,7 @@ import type { PageConfig } from "./pageConfigs";
 export type FaqItem = { question: string; answer: string };
 
 export const NAV_ZONES: { name: string; path: string }[] = [
-  { name: "Barcelona ciudad", path: "/dj-eventos-barcelona" },
+  { name: "Barcelona ciudad", path: "/" },
   { name: "Sabadell", path: "/dj-eventos-sabadell" },
   { name: "Terrassa", path: "/dj-eventos-terrassa" },
   { name: "Sant Cugat del Vallès", path: "/dj-eventos-sant-cugat" },
@@ -222,6 +222,7 @@ export const buildFaqs = (page: PageConfig): FaqItem[] => [
     answer:
       "El precio depende de la fecha, la ubicación, la duración, el número de invitados y las necesidades técnicas del espacio. Antes de dar un precio revisamos el tipo de evento y preparamos un presupuesto a medida.",
   },
+  ...(page.pageFaqs ?? []),
   BASE_FAQS[0],
   { question: page.travelFaqQuestion, answer: page.travelFaqAnswer },
   BASE_FAQS[1],
