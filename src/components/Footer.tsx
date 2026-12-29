@@ -124,7 +124,7 @@ export default function Footer({ pageConfig }: { pageConfig: PageConfig }) {
                   </p>
                 </div>
               </details>
-              <details className="group rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition open:bg-white/[0.08] hover:border-white/20">
+              <details id="politica-cookies" className="group rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition open:bg-white/[0.08] hover:border-white/20">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400">Política de cookies<span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-sky-200 transition duration-200 group-open:rotate-45 group-open:bg-sky-400 group-open:text-slate-950"><PlusIcon className="h-3 w-3" /></span></summary>
                 <div className="mt-3 space-y-2 text-sm leading-6 text-slate-300">
                   <p>

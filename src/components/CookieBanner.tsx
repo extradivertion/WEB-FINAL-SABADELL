@@ -32,6 +32,12 @@ export default function CookieBanner() {
     setReopened(false);
   };
 
+  // Abre la política de cookies del pie (es un <details>) y baja hasta ella.
+  const openPolicy = () => {
+    const policy = document.getElementById("politica-cookies");
+    if (policy instanceof HTMLDetailsElement) policy.open = true;
+  };
+
   const buttonClasses =
     "rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400";
 
@@ -42,7 +48,12 @@ export default function CookieBanner() {
       aria-label="Aviso de cookies"
       className="fixed bottom-3 left-3 right-3 z-[60] flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-slate-900/95 px-3.5 py-2.5 text-xs text-slate-200 shadow-lg backdrop-blur sm:right-auto sm:max-w-sm"
     >
-      <p className="min-w-0 flex-1 leading-5">Usamos cookies para mejorar tu experiencia.</p>
+      <p className="min-w-0 flex-1 leading-5">
+        Usamos cookies para medir nuestros anuncios.{" "}
+        <a href="#politica-cookies" onClick={openPolicy} className="underline underline-offset-2 hover:text-white">
+          Más info
+        </a>
+      </p>
       <div className="flex shrink-0 gap-2">
         <button type="button" onClick={() => decide("denied")} className={`${buttonClasses} text-slate-300 hover:text-white`}>
           Rechazar
