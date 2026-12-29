@@ -51,15 +51,41 @@
 
     <!-- Google Ads (gtag.js). Los IDs de conversión viven en src/data/business.ts -->
     <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18165194989"></script>
+    <!--
+      Consent Mode v2: todo empieza denegado. Si la persona ya aceptó (lo guarda
+      src/lib/consent.ts, mismas claves), se concede antes del primer config.
+      Sin consentimiento gtag no pone cookies y solo manda avisos anónimos.
+    -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        wait_for_update: 500,
+      });
+      gtag("set", "ads_data_redaction", true);
+      gtag("set", "url_passthrough", true);
+      try {
+        var decision = localStorage.getItem("xd_cookie_consent");
+        var fecha = Number(localStorage.getItem("xd_cookie_consent_date"));
+        if (decision === "granted" && fecha && Date.now() - fecha <= 365 * 24 * 60 * 60 * 1000) {
+          gtag("consent", "update", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+        }
+      } catch (e) {}
       gtag("js", new Date());
       gtag("config", "AW-18165194989");
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18165194989"></script>
   </head>
   <body>
     <div id="root"></div>

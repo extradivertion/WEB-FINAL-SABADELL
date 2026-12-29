@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { BUSINESS } from "../data/business";
 import { reportConversionAndRedirect } from "./useGoogleAds";
+import { cameFromGoogleAds, getGclidForForm } from "../lib/consent";
 
 export type ContactFormData = {
   name: string;
@@ -90,7 +91,7 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
     // FormSubmit sustituye los espacios del nombre del campo por guiones bajos
     // ("Fecha del evento" se lee "Fecha_del_evento"), asi que cada etiqueta va
     // en una sola palabra para que la tabla del correo quede limpia.
-    const origen = window.location.search.includes("gclid")
+    const origen = cameFromGoogleAds()
       ? "Google Ads"
       : document.referrer
         ? document.referrer.replace(/^https?:\/\//, "").split("/")[0]
@@ -110,6 +111,12 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
     payload.append("Detalles", formData.details || "Nada más");
     payload.append("Página", pageLabel);
     payload.append("Origen", origen);
+    // GCLID para importar en Google Ads los leads que acaben reservando. Solo
+    // viaja si la persona ha aceptado las cookies.
+    payload.append(
+      "GCLID",
+      getGclidForForm() || (cameFromGoogleAds() ? "Sin consentimiento de cookies" : "No viene de un anuncio")
+    );
     payload.append("Enlace", window.location.href);
 
     // Asunto con lo esencial, para identificarlo desde la bandeja de entrada

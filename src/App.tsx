@@ -22,6 +22,7 @@ import DirectContact from "./components/DirectContact";
 import Footer from "./components/Footer";
 import WhatsAppFloatingButton from "./components/WhatsAppFloatingButton";
 import ThankYouPage from "./components/ThankYouPage";
+import CookieBanner from "./components/CookieBanner";
 
 // La ruta llega como prop para poder pintar cada página en el build (scripts/prerender.mjs).
 export default function App({ path }: { path: string }) {
@@ -88,6 +89,7 @@ export default function App({ path }: { path: string }) {
 
       <Footer pageConfig={pageConfig} />
       <WhatsAppFloatingButton />
+      <CookieBanner />
     </div>
   );
 }

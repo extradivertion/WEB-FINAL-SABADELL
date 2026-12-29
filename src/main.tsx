@@ -2,6 +2,10 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
+import { captureGclid } from "./lib/consent";
+
+// Antes de pintar: guarda el GCLID del anuncio si ya hay consentimiento.
+captureGclid();
 
 const root = document.getElementById("root")!;
 const app = (
