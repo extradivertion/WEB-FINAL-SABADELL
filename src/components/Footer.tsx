@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { PageConfig } from "../data/pageConfigs";
 import { BUSINESS } from "../data/business";
 import { NAV_SERVICES, NAV_ZONES } from "../data/content";
+import { openConsentBanner } from "../lib/consent";
 import { ArrowRightIcon, LightningIcon, MailIcon, PhoneIcon, PlusIcon, WhatsAppIcon } from "./ui";
 
 const SECTION_LINKS = [
@@ -147,6 +148,13 @@ export default function Footer({ pageConfig }: { pageConfig: PageConfig }) {
                   </p>
                 </div>
               </details>
+              <button
+                type="button"
+                onClick={openConsentBanner}
+                className="mt-1 justify-self-start text-sm font-semibold text-sky-200 underline underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
+              >
+                Configurar cookies
+              </button>
             </div>
           </div>
 
