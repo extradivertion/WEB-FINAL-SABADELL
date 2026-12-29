@@ -1,4 +1,15 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/dj/barcelona", "destination": "/", "permanent": true },
+    { "source": "/contratar/dj", "destination": "/", "permanent": true },
+    { "source": "/dj/bodas", "destination": "/dj-bodas-barcelona", "permanent": true },
+    { "source": "/dj/fiestas", "destination": "/dj-fiestas-privadas-barcelona", "permanent": true },
+    { "source": "/dj/fiestas-privadas", "destination": "/dj-fiestas-privadas-barcelona", "permanent": true },
+    { "source": "/dj/cumpleanos", "destination": "/dj-cumpleanos-barcelona", "permanent": true },
+    { "source": "/dj/eventos", "destination": "/dj-eventos-empresa-barcelona", "permanent": true },
+    { "source": "/dj/empresas", "destination": "/dj-eventos-empresa-barcelona", "permanent": true },
+    { "source": "/dj/:slug*", "destination": "/", "permanent": true }
+  ]
 }
