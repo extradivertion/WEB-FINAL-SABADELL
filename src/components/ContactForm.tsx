@@ -86,7 +86,11 @@ export default function ContactForm({ pageConfig }: { pageConfig: PageConfig }) 
   const step = STEPS[currentStep];
   const isLastStep = currentStep === STEPS.length - 1;
   const currentValue = formData[step.field];
-  const isStepValid = !step.required || currentValue.trim().length > 0;
+  // El teléfono tiene que tener al menos 9 cifras: si no, el lead no se puede llamar.
+  const isPhoneStep = step.field === "phone";
+  const isStepValid = isPhoneStep
+    ? currentValue.replace(/\D/g, "").length >= 9
+    : !step.required || currentValue.trim().length > 0;
 
   // El formulario sale abierto de entrada, asi que NO enfocamos al montar:
   // hacerlo arrastraria la pagina hasta el formulario nada mas cargar.
@@ -305,7 +309,9 @@ export default function ContactForm({ pageConfig }: { pageConfig: PageConfig }) 
 
             {showValidation && !isStepValid && (
               <p role="alert" className="mt-3 text-sm font-semibold text-red-300">
-                Este dato es necesario para poder ayudarte.
+                {isPhoneStep
+                  ? "Pon un teléfono válido (9 cifras) para que podamos llamarte."
+                  : "Este dato es necesario para poder ayudarte."}
               </p>
             )}
           </div>
