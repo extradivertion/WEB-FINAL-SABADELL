@@ -32,26 +32,33 @@ export default function CookieBanner() {
     setReopened(false);
   };
 
+  // Abre la política de cookies del pie (es un <details>) y baja hasta ella.
+  const openPolicy = () => {
+    const policy = document.getElementById("politica-cookies");
+    if (policy instanceof HTMLDetailsElement) policy.open = true;
+  };
+
   const buttonClasses =
-    "flex-1 rounded-full px-5 py-2.5 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 sm:flex-none";
+    "rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400";
 
   return (
     <div
       role="dialog"
       aria-live="polite"
       aria-label="Aviso de cookies"
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 text-slate-700 shadow-[0_20px_55px_rgba(15,23,42,0.25)] md:bottom-5 md:p-5"
+      className="fixed bottom-3 left-3 right-3 z-[60] flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-slate-900/95 px-3.5 py-2.5 text-xs text-slate-200 shadow-lg backdrop-blur sm:right-auto sm:max-w-sm"
     >
-      <p className="text-sm leading-6">
-        Usamos cookies propias técnicas y cookies de Google Ads para saber qué anuncios funcionan. Las de Google Ads
-        solo se activan si las aceptas. Puedes cambiar tu elección cuando quieras desde "Configurar cookies", al
-        final de la página.
+      <p className="min-w-0 flex-1 leading-5">
+        Usamos cookies para medir nuestros anuncios.{" "}
+        <a href="#politica-cookies" onClick={openPolicy} className="underline underline-offset-2 hover:text-white">
+          Más info
+        </a>
       </p>
-      <div className="mt-3 flex gap-3">
-        <button type="button" onClick={() => decide("denied")} className={`${buttonClasses} border border-slate-300 bg-white text-slate-900 hover:bg-slate-50`}>
+      <div className="flex shrink-0 gap-2">
+        <button type="button" onClick={() => decide("denied")} className={`${buttonClasses} text-slate-300 hover:text-white`}>
           Rechazar
         </button>
-        <button type="button" onClick={() => decide("granted")} className={`${buttonClasses} border border-sky-700 bg-sky-700 text-white hover:bg-sky-800`}>
+        <button type="button" onClick={() => decide("granted")} className={`${buttonClasses} bg-white text-slate-900 hover:bg-slate-100`}>
           Aceptar
         </button>
       </div>
