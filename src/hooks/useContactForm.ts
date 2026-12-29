@@ -66,6 +66,9 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
   const [formData, setFormData] = useState<ContactFormData>(() => emptyForm(defaultLocation));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
+  // Si FormSubmit falla, el lead no se pierde: le damos sus respuestas ya
+  // escritas en un WhatsApp para que las mande con un toque.
+  const [fallbackWhatsappHref, setFallbackWhatsappHref] = useState("");
 
   const handleInputChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -83,6 +86,7 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormError("");
+    setFallbackWhatsappHref("");
     setIsSubmitting(true);
 
     const ubicacion = formData.location || defaultLocation || "No indicada";
@@ -158,13 +162,29 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
       reportConversionAndRedirect(BUSINESS.thankYouPath);
     } catch (error) {
       console.error(error);
+      const resumen = [
+        "Hola, quiero pedir presupuesto. Os paso mis datos:",
+        `Nombre: ${formData.name}`,
+        `Teléfono: ${formData.phone}`,
+        formData.email.trim() ? `Email: ${formData.email.trim()}` : "",
+        `Evento: ${formData.eventType || "No indicado"}`,
+        `Fecha: ${fecha}`,
+        `Lugar: ${ubicacion}`,
+        `Invitados: ${formData.guests || "No indicado"}`,
+        `Duración: ${formData.hours || "No indicado"}`,
+        `Espacio: ${formData.venueType || "No indicado"}`,
+        formData.details.trim() ? `Detalles: ${formData.details.trim()}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+      setFallbackWhatsappHref(`${BUSINESS.whatsappHref.split("?")[0]}?text=${encodeURIComponent(resumen)}`);
       setFormError(
-        "No se pudo enviar la solicitud. Escríbenos por WhatsApp o por correo y revisaremos el formulario. Si estás probando varias veces seguidas, FormSubmit puede bloquear envíos repetidos durante unos minutos."
+        "No hemos podido enviar el formulario. Mándanos tus respuestas por WhatsApp, ya están escritas: solo tienes que darle a enviar."
       );
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  return { formData, isSubmitting, formError, handleInputChange, setField, handleSubmit };
+  return { formData, isSubmitting, formError, fallbackWhatsappHref, handleInputChange, setField, handleSubmit };
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 
 import type { PageConfig } from "../data/pageConfigs";
 import { BUSINESS } from "../data/business";
 import { useContactForm, type ContactFormData } from "../hooks/useContactForm";
-import { ArrowRightIcon, CheckIcon, LightningIcon, PlusIcon } from "./ui";
+import { ArrowRightIcon, CheckIcon, LightningIcon, PlusIcon, WhatsAppIcon } from "./ui";
 
 type StepBase = {
   field: keyof ContactFormData;
@@ -73,7 +73,7 @@ const fieldClass =
   "w-full border-b-2 border-white/20 bg-transparent pb-3 text-2xl text-white placeholder:text-slate-400 outline-none transition focus:border-sky-300 md:text-3xl";
 
 export default function ContactForm({ pageConfig }: { pageConfig: PageConfig }) {
-  const { formData, isSubmitting, formError, setField, handleInputChange, handleSubmit } = useContactForm({
+  const { formData, isSubmitting, formError, fallbackWhatsappHref, setField, handleInputChange, handleSubmit } = useContactForm({
     defaultLocation: pageConfig.formLocation,
     pageLabel: pageConfig.city,
   });
@@ -361,6 +361,17 @@ export default function ContactForm({ pageConfig }: { pageConfig: PageConfig }) 
               className="mt-4 rounded-[1.2rem] border border-red-300/30 bg-red-400/10 px-4 py-3 text-sm leading-6 text-red-100"
             >
               {formError}
+              {fallbackWhatsappHref && (
+                <a
+                  href={fallbackWhatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <WhatsAppIcon className="h-5 w-5" />
+                  Enviar por WhatsApp
+                </a>
+              )}
             </div>
           )}
 
