@@ -11,7 +11,7 @@ export default function Hero({ pageConfig }: { pageConfig: PageConfig }) {
   return (
     <section
       id="inicio"
-      className="relative flex items-center overflow-hidden bg-slate-950 md:min-h-[calc(100svh-14rem)]"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-slate-950 md:min-h-[calc(100svh-14rem)]"
     >
       {pageConfig.heroImages.map((image, index) => (
         <img
