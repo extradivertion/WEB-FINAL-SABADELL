@@ -37,7 +37,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine2: "Barcelona",
     heroSubtitle:
       "Presupuesto en menos de 1 hora. Rápido, sencillo y con toda la profesionalidad que tu evento merece.",
-    heroImages: ["/dj-portada-cabina-evento.webp", "/dj-portada-fiesta-evento.webp"],
+    heroImages: ["/dj-portada-cabina-evento-hd.webp", "/dj-portada-fiesta-evento-hd.webp"],
     seoTitle: "DJ en Barcelona para fiestas, bodas y cumpleaños | Extradivertion",
     seoDescription:
       "DJ con sonido e iluminación para fiestas privadas, cumpleaños, bodas y empresas en Barcelona. Más de 40 reseñas de 5 estrellas. Presupuesto por WhatsApp sin compromiso.",
