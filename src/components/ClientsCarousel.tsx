@@ -44,10 +44,11 @@ const CLIENTS: Client[] = [
 // Sin año porque incluyen eventos de antes de 2026. Reseñas = las de Google, solo de Extradivertion.
 const STATS: { icon: string; value: string; label: string }[] = [
   { icon: "🎉", value: "+200", label: "eventos realizados" },
-  { icon: "🎂", value: "+70", label: "cumpleaños" },
+  { icon: "💍", value: "+100", label: "bodas" },
+  { icon: "🎂", value: "+110", label: "cumpleaños" },
   { icon: "🥂", value: "+70", label: "fiestas privadas" },
   { icon: "💼", value: "+60", label: "eventos de empresa" },
-  { icon: "🎧", value: "+90", label: "sesiones en locales y tardeos" },
+  { icon: "🎧", value: "+60", label: "sesiones en locales" },
   { icon: "⭐", value: "+40", label: "reseñas de 5 estrellas" },
 ];
 
