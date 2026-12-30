@@ -5,11 +5,11 @@ type Client = { name: string; logo: string | null; size?: LogoSize };
 
 const SIZE_CLASSES: Record<LogoSize, string> = {
   // xs: logos recortados al borde (sin aire alrededor), para que no se coman a los demás
-  xs: "h-8 md:h-10",
-  sm: "h-14 md:h-16",
-  md: "h-16 md:h-20",
-  lg: "h-20 md:h-28",
-  xl: "h-24 md:h-32",
+  xs: "h-10 md:h-12",
+  sm: "h-16 md:h-20",
+  md: "h-20 md:h-24",
+  lg: "h-24 md:h-32",
+  xl: "h-28 md:h-36",
 };
 
 // Copias de la lista que forman la cinta. La animación desplaza exactamente
@@ -42,18 +42,18 @@ const CLIENTS: Client[] = [
 
 // Cifras del equipo (Lucas + DJ socio, con su permiso): CRM desde junio 2026 + historial del socio.
 // Sin año porque incluyen eventos de antes de 2026. Reseñas = las de Google, solo de Extradivertion.
-const STATS: { value: string; label: string }[] = [
-  { value: "+200", label: "eventos realizados" },
-  { value: "+70", label: "cumpleaños" },
-  { value: "+70", label: "fiestas privadas" },
-  { value: "+60", label: "eventos de empresa" },
-  { value: "+90", label: "sesiones en locales y tardeos" },
-  { value: "+40", label: "reseñas de 5★ en Google" },
+const STATS: { icon: string; value: string; label: string }[] = [
+  { icon: "🎉", value: "+200", label: "eventos realizados" },
+  { icon: "🎂", value: "+70", label: "cumpleaños" },
+  { icon: "🥂", value: "+70", label: "fiestas privadas" },
+  { icon: "💼", value: "+60", label: "eventos de empresa" },
+  { icon: "🎧", value: "+90", label: "sesiones en locales y tardeos" },
+  { icon: "⭐", value: "+40", label: "reseñas de 5 estrellas" },
 ];
 
 function StatsStrip() {
   return (
-    <div className="relative overflow-hidden pb-3 pt-2 md:pb-4" aria-label="Eventos realizados">
+    <div className="relative overflow-hidden pb-4 pt-3 md:pb-5 md:pt-4" aria-label="Eventos realizados">
       <div
         className="flex w-max animate-clients-scroll"
         style={{ animationDirection: "reverse", animationDuration: "30s" }}
@@ -61,16 +61,21 @@ function StatsStrip() {
         {Array.from({ length: COPIES }, (_, copy) => (
           <ul
             key={copy}
-            className="flex shrink-0 list-none items-center gap-3 pr-3 md:gap-4 md:pr-4"
+            className="flex shrink-0 list-none items-center gap-5 pr-5 md:gap-7 md:pr-7"
             aria-hidden={copy > 0}
           >
             {STATS.map((stat) => (
-              <li
-                key={stat.label}
-                className="flex shrink-0 items-baseline gap-2 rounded-full border border-sky-100 bg-sky-50 px-4 py-2 md:px-5"
-              >
-                <span className="font-display text-xl leading-none text-sky-700 md:text-2xl">{stat.value}</span>
-                <span className="whitespace-nowrap text-sm font-semibold text-slate-600 md:text-base">{stat.label}</span>
+              <li key={stat.label} className="flex shrink-0 items-center gap-2.5 md:gap-3">
+                <span
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-100 text-lg md:h-14 md:w-14 md:text-2xl"
+                  aria-hidden="true"
+                >
+                  {stat.icon}
+                </span>
+                <span className="whitespace-nowrap text-lg font-extrabold tracking-tight text-slate-800 md:text-[1.7rem]">
+                  <span className="text-sky-600">{stat.value}</span> {stat.label}
+                </span>
+                <span className="ml-5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 md:ml-7" aria-hidden="true" />
               </li>
             ))}
           </ul>
