@@ -40,13 +40,14 @@ const CLIENTS: Client[] = [
   { name: "Hospital de Sant Pau", logo: "/logos/sant-pau.webp", size: "sm" },
 ];
 
-// Cifras reales del CRM (eventos ya hechos desde junio de 2026). Revisar de vez en cuando.
+// Cifras del equipo (Lucas + DJ socio, con su permiso): CRM desde junio 2026 + historial del socio.
+// Sin año porque incluyen eventos de antes de 2026. Reseñas = las de Google, solo de Extradivertion.
 const STATS: { value: string; label: string }[] = [
-  { value: "+90", label: "eventos en 2026" },
-  { value: "18", label: "cumpleaños" },
-  { value: "14", label: "fiestas privadas" },
-  { value: "10", label: "eventos de empresa" },
-  { value: "+40", label: "sesiones en locales y tardeos" },
+  { value: "+200", label: "eventos realizados" },
+  { value: "+70", label: "cumpleaños" },
+  { value: "+70", label: "fiestas privadas" },
+  { value: "+60", label: "eventos de empresa" },
+  { value: "+90", label: "sesiones en locales y tardeos" },
   { value: "+40", label: "reseñas de 5★ en Google" },
 ];
 
