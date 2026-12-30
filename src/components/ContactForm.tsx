@@ -189,14 +189,6 @@ export default function ContactForm({ pageConfig }: { pageConfig: PageConfig }) 
                 })}
               </ol>
 
-              <ul className="mt-6 grid gap-2 border-t border-white/10 pt-5">
-                {START_POINTS.map((point) => (
-                  <li key={point} className="flex items-center gap-2 text-[13px] font-semibold text-slate-300">
-                    <CheckIcon className="h-4 w-4 shrink-0 text-orange-400" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
             </aside>
 
             {/* Contenido */}
@@ -211,6 +203,14 @@ export default function ContactForm({ pageConfig }: { pageConfig: PageConfig }) 
                   para el evento
                 </span>
               </h2>
+              <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 md:gap-x-4">
+                {START_POINTS.map((point) => (
+                  <li key={point} className="flex items-center gap-1 text-xs font-semibold text-slate-300 md:gap-1.5 md:text-[13px]">
+                    <CheckIcon className="h-3.5 w-3.5 shrink-0 text-orange-400" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
 
               <form ref={formRef} className="mt-6" onSubmit={handleSubmit} acceptCharset="UTF-8">
           <div className="mb-6">
@@ -235,7 +235,7 @@ export default function ContactForm({ pageConfig }: { pageConfig: PageConfig }) 
             </div>
           </div>
 
-          <div className="min-h-[190px]">
+          <div>
             <label htmlFor={`cf-${step.field}`} className="block text-xl font-bold text-white md:text-2xl">
               {step.question}
               {step.required && <span className="ml-1 text-sky-300">*</span>}
@@ -316,7 +316,7 @@ export default function ContactForm({ pageConfig }: { pageConfig: PageConfig }) 
             )}
           </div>
 
-          <div className="mt-8 flex items-center justify-between gap-3">
+          <div className="mt-6 flex items-center justify-between gap-3">
             {currentStep > 0 ? (
               <button
                 type="button"
@@ -381,45 +381,47 @@ export default function ContactForm({ pageConfig }: { pageConfig: PageConfig }) 
             </div>
           )}
 
-          <details className="group mt-6 rounded-[1.25rem] border border-white/10 bg-white/5 px-5 py-4 text-sm text-slate-300 transition open:bg-white/[0.08]">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300">
-              Información sobre protección de datos
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-sky-200 transition duration-200 group-open:rotate-45 group-open:bg-sky-300 group-open:text-sky-900"
-              >
-                <PlusIcon className="h-3.5 w-3.5" />
-              </span>
-            </summary>
-            <div className="mt-3 space-y-2 leading-6 text-slate-300">
-              <p>
-                <span className="font-semibold text-white">Responsable:</span> Extradivertion.
-                <span className="ml-1 font-semibold text-white">Finalidad:</span> gestionar tu solicitud de
-                presupuesto y contactar contigo sobre el evento.
-                <span className="ml-1 font-semibold text-white">Legitimación:</span> aplicación de medidas
-                precontractuales a petición del interesado.
-              </p>
-              <p>
-                <span className="font-semibold text-white">Destinatarios:</span> no se cederán datos a terceros
-                salvo obligación legal.
-                <span className="ml-1 font-semibold text-white">Derechos:</span> acceso, rectificación, supresión,
-                oposición, limitación y portabilidad escribiendo a{" "}
-                <a href={`mailto:${BUSINESS.email}`} className="font-medium text-sky-200 hover:text-white">
-                  {BUSINESS.email}
-                </a>
-                .
-              </p>
-              <p className="text-slate-400">
-                Al enviar el formulario declaras haber leído el aviso legal, la política de privacidad y las
-                condiciones de contratación incluidas en el footer.
-              </p>
-            </div>
-          </details>
               </form>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Protección de datos: fuera del cuadro, discreto (texto sin cambios) */}
+      <details className="group mx-auto mt-3 max-w-3xl px-2 text-xs text-slate-300">
+        <summary className="flex cursor-pointer list-none items-center justify-center gap-2 font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300">
+          Información sobre protección de datos
+          <span
+            aria-hidden="true"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 text-sky-200 transition duration-200 group-open:rotate-45"
+          >
+            <PlusIcon className="h-3 w-3" />
+          </span>
+        </summary>
+        <div className="mt-3 space-y-2 rounded-2xl bg-slate-950/40 p-4 leading-5 text-slate-300">
+          <p>
+            <span className="font-semibold text-white">Responsable:</span> Extradivertion.
+            <span className="ml-1 font-semibold text-white">Finalidad:</span> gestionar tu solicitud de
+            presupuesto y contactar contigo sobre el evento.
+            <span className="ml-1 font-semibold text-white">Legitimación:</span> aplicación de medidas
+            precontractuales a petición del interesado.
+          </p>
+          <p>
+            <span className="font-semibold text-white">Destinatarios:</span> no se cederán datos a terceros
+            salvo obligación legal.
+            <span className="ml-1 font-semibold text-white">Derechos:</span> acceso, rectificación, supresión,
+            oposición, limitación y portabilidad escribiendo a{" "}
+            <a href={`mailto:${BUSINESS.email}`} className="font-medium text-sky-200 hover:text-white">
+              {BUSINESS.email}
+            </a>
+            .
+          </p>
+          <p className="text-slate-400">
+            Al enviar el formulario declaras haber leído el aviso legal, la política de privacidad y las
+            condiciones de contratación incluidas en el footer.
+          </p>
+        </div>
+      </details>
     </div>
   );
 }
