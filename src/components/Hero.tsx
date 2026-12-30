@@ -23,7 +23,13 @@ export default function Hero({ pageConfig }: { pageConfig: PageConfig }) {
           loading="eager"
           decoding={index === 0 ? "sync" : "async"}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-            pageConfig.path === "/" ? (index === 0 ? "md:object-[center_72%]" : "md:object-[center_64%]") : ""
+            pageConfig.path === "/"
+              ? `lg:w-[54%] lg:opacity-100 lg:transition-none ${
+                  index === 0
+                    ? "lg:left-0 lg:right-auto lg:object-[center_48%]"
+                    : "lg:left-auto lg:right-0 lg:object-[center_38%] lg:[mask-image:linear-gradient(to_right,transparent,black_15%)]"
+                }`
+              : ""
           } ${index === currentImage ? "opacity-100" : "opacity-0"}`}
         />
       ))}
