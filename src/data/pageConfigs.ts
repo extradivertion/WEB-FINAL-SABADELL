@@ -27,6 +27,9 @@ export type PageConfig = {
   pageFaqs?: FaqItem[];
 };
 
+// Las portadas de servicios y ciudades comparten las mismas imágenes en alta resolución.
+const HERO_IMAGES = ["/dj-portada-cabina-evento-hd.webp", "/dj-portada-fiesta-evento-hd.webp"];
+
 export const pageConfigs: PageConfig[] = [
   {
     path: "/",
@@ -37,7 +40,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine2: "Barcelona",
     heroSubtitle:
       "Presupuesto en menos de 1 hora. Rápido, sencillo y con toda la profesionalidad que tu evento merece.",
-    heroImages: ["/dj-portada-cabina-evento-hd.webp", "/dj-portada-fiesta-evento-hd.webp"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ en Barcelona para fiestas, bodas y cumpleaños | Extradivertion",
     seoDescription:
       "DJ con sonido e iluminación para fiestas privadas, cumpleaños, bodas y empresas en Barcelona. Más de 40 reseñas de 5 estrellas. Presupuesto por WhatsApp sin compromiso.",
@@ -93,7 +96,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para eventos",
     heroLine2: "Sabadell",
     heroSubtitle: "música, sonido e iluminación para eventos en Sabadell",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para eventos en Sabadell | Extradivertion",
     seoDescription:
       "DJ para eventos en Sabadell. Servicio para fiestas privadas, empresas, cumpleaños, discotecas y celebraciones con sonido e iluminación.",
@@ -123,7 +126,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para eventos",
     heroLine2: "Terrassa",
     heroSubtitle: "servicio DJ para fiestas, empresas y celebraciones en Terrassa",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para eventos en Terrassa | Extradivertion",
     seoDescription:
       "DJ para eventos en Terrassa. Música, sonido e iluminación para fiestas privadas, empresas, cumpleaños y celebraciones.",
@@ -160,7 +163,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para eventos",
     heroLine2: "Sant Cugat",
     heroSubtitle: "música y montaje profesional para eventos en Sant Cugat",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para eventos en Sant Cugat | Extradivertion",
     seoDescription:
       "DJ para eventos en Sant Cugat. Música, sonido e iluminación para fiestas privadas, empresas, cumpleaños y celebraciones.",
@@ -202,7 +205,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para eventos",
     heroLine2: "Rubí",
     heroSubtitle: "DJ para fiestas privadas, cumpleaños y eventos de empresa en Rubí",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para eventos en Rubí | Extradivertion",
     seoDescription:
       "DJ para eventos en Rubí. Música, sonido e iluminación para fiestas privadas, cumpleaños, empresas y celebraciones.",
@@ -232,7 +235,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para eventos",
     heroLine2: "Cerdanyola",
     heroSubtitle: "servicio DJ para fiestas privadas, empresas y celebraciones en Cerdanyola",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para eventos en Cerdanyola del Vallès | Extradivertion",
     seoDescription:
       "DJ para eventos en Cerdanyola del Vallès. Música, sonido e iluminación para fiestas privadas, empresas y celebraciones.",
@@ -269,7 +272,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para eventos",
     heroLine2: "Barberà",
     heroSubtitle: "música y sonido para eventos en Barberà del Vallès",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para eventos en Barberà del Vallès | Extradivertion",
     seoDescription:
       "DJ para eventos en Barberà del Vallès. Música, sonido e iluminación para fiestas privadas, empresas y celebraciones.",
@@ -299,7 +302,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para eventos",
     heroLine2: "Sant Quirze",
     heroSubtitle: "DJ para fiestas privadas, empresas y celebraciones en Sant Quirze",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para eventos en Sant Quirze del Vallès | Extradivertion",
     seoDescription:
       "DJ para eventos en Sant Quirze del Vallès. Música, sonido e iluminación para fiestas privadas, empresas y celebraciones.",
@@ -329,7 +332,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para eventos",
     heroLine2: "Vallès Occidental",
     heroSubtitle: "servicio DJ para toda la comarca: Sabadell, Terrassa, Sant Cugat y alrededores",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para eventos en Vallès Occidental | Extradivertion",
     seoDescription:
       "DJ para eventos en Vallès Occidental. Servicio en Sabadell, Terrassa, Sant Cugat, Cerdanyola, Rubí y Barberà con sonido e iluminación.",
@@ -359,7 +362,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para eventos",
     heroLine2: "de empresa",
     heroSubtitle: "ambiente cuidado para cenas, afterworks y celebraciones corporativas",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para eventos de empresa en Barcelona | Extradivertion",
     seoDescription:
       "DJ para eventos de empresa en Barcelona: cenas corporativas, afterworks y celebraciones internas. Música adaptada al tono del evento, sonido e iluminación.",
@@ -406,7 +409,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para fiestas",
     heroLine2: "privadas",
     heroSubtitle: "cumpleaños, celebraciones familiares y fiestas en locales o casas privadas",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para fiestas privadas en Barcelona | Extradivertion",
     seoDescription:
       "DJ para fiestas privadas en Barcelona: cumpleaños, celebraciones familiares y fiestas en locales o casas privadas. Música, sonido e iluminación.",
@@ -454,7 +457,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine2: "Barcelona",
     heroSubtitle:
       "Presupuesto en menos de 1 hora. Música, sonido y luces para que tu cumpleaños sea una fiesta de verdad.",
-    heroImages: ["/dj-cumpleanos-barcelona.jpg", "/dj-home-blue.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para cumpleaños en Barcelona | Extradivertion",
     seoDescription:
       "DJ para cumpleaños en Barcelona: 18, 30, 40 o 50 años. Sonido, luces y música a vuestro gusto. Presupuesto en menos de 1 hora y sin compromiso.",
@@ -501,7 +504,7 @@ export const pageConfigs: PageConfig[] = [
     heroLine1: "DJ para bodas",
     heroLine2: "Barcelona",
     heroSubtitle: "música cuidada para el banquete y la fiesta, de principio a fin",
-    heroImages: ["/dj-home-blue.jpg", "/dj-eventos-barcelona-montaje-iluminacion.jpg"],
+    heroImages: HERO_IMAGES,
     seoTitle: "DJ para bodas en Barcelona | Extradivertion",
     seoDescription:
       "DJ para bodas en Barcelona y Vallès Occidental. Música personalizada para banquete y fiesta, sonido, iluminación y coordinación previa con los novios.",

@@ -23,7 +23,7 @@ export default function Hero({ pageConfig }: { pageConfig: PageConfig }) {
           loading="eager"
           decoding={index === 0 ? "sync" : "async"}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-            pageConfig.path === "/"
+            pageConfig.heroImages.length === 2
               ? `lg:w-[54%] lg:opacity-100 lg:transition-none ${
                   index === 0
                     ? "lg:left-0 lg:right-auto lg:object-[center_48%]"
