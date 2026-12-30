@@ -3,6 +3,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/dj-eventos-barcelona", "destination": "/", "permanent": true },
+    { "source": "/bodas", "destination": "/dj-bodas-barcelona", "permanent": true },
     { "source": "/dj/barcelona", "destination": "/", "permanent": true },
     { "source": "/contratar/dj", "destination": "/", "permanent": true },
     { "source": "/dj/bodas", "destination": "/dj-bodas-barcelona", "permanent": true },

@@ -101,27 +101,40 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
         ? document.referrer.replace(/^https?:\/\//, "").split("/")[0]
         : "Directo";
 
-    // Campos del correo, en el orden en que salen
+    // Correo corto: 4 o 5 líneas para leerlo de un vistazo, también en el móvil.
+    // Lo que no ha rellenado no sale.
+    const espacio =
+      formData.venueType === "Ambos"
+        ? "interior y exterior"
+        : formData.venueType && formData.venueType !== "No lo sé"
+          ? formData.venueType.toLowerCase()
+          : "";
+    const detalles = [
+      formData.guests ? `${formData.guests} invitados` : "",
+      formData.hours,
+      espacio,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    // GCLID para importar en Google Ads los leads que acaben reservando. Solo
+    // viaja si la persona ha aceptado las cookies.
+    const gclid = getGclidForForm();
+    const origenCompleto = [
+      cameFromGoogleAds() ? (gclid ? `Google Ads (GCLID ${gclid})` : "Google Ads (sin cookies)") : origen,
+      `página ${pageLabel}`,
+    ].join(" · ");
+
+    // Fecha corta con el día de la semana: "sáb 20/03/2027".
+    const fechaEvento = formData.eventDate
+      ? `${new Date(`${formData.eventDate}T12:00:00`).toLocaleDateString("es-ES", { weekday: "short" }).replace(".", "")} ${fechaCorta(formData.eventDate)}`
+      : "Sin fecha cerrada";
+
     const campos: [string, string][] = [
-      ["Nombre", formData.name],
-      ["Teléfono", formData.phone],
-      ["Email", formData.email || "No lo ha dejado"],
-      ["Evento", formData.eventType],
-      ["Fecha", fecha],
-      ["Lugar", ubicacion],
-      ["Invitados", formData.guests || "No indicado"],
-      ["Duración", formData.hours || "No indicado"],
-      ["Espacio", formData.venueType || "No indicado"],
-      ["Detalles", formData.details || "Nada más"],
-      ["Página", pageLabel],
-      ["Origen", origen],
-      // GCLID para importar en Google Ads los leads que acaben reservando. Solo
-      // viaja si la persona ha aceptado las cookies.
-      [
-        "GCLID",
-        getGclidForForm() || (cameFromGoogleAds() ? "Sin consentimiento de cookies" : "No viene de un anuncio"),
-      ],
-      ["Enlace", window.location.href],
+      ["Cliente", [formData.name, formData.phone, formData.email.trim()].filter(Boolean).join(" · ")],
+      ["Evento", [formData.eventType, fechaEvento, ubicacion].filter(Boolean).join(" · ")],
+      ...(detalles ? [["Detalles", detalles] as [string, string]] : []),
+      ...(formData.details.trim() ? [["Comentario", formData.details.trim()] as [string, string]] : []),
+      ["Origen", origenCompleto],
     ];
 
     // Asunto con lo esencial, para identificarlo desde la bandeja de entrada
@@ -136,7 +149,7 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
     const replyTo = formData.email.trim();
 
     // Web3Forms es el servicio principal. "email" es un nombre reservado allí
-    // (lo usa como responder a), así que el campo va como "Correo".
+    // (lo usa como responder a), por eso el correo del cliente va dentro de "Cliente".
     const web3formsPayload = new FormData();
     web3formsPayload.append("access_key", BUSINESS.web3formsAccessKey);
     web3formsPayload.append("subject", `Presupuesto: ${asunto}`);
@@ -144,8 +157,7 @@ export function useContactForm({ defaultLocation, pageLabel }: UseContactFormOpt
     if (replyTo) web3formsPayload.append("replyto", replyTo);
     // Web3Forms estropea las tildes en los nombres de campo (sale "TelÃ©fono"),
     // así que ahí van sin tilde. Los valores sí llegan bien.
-    const nombreWeb3forms = (nombre: string) =>
-      nombre === "Email" ? "Correo" : nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const nombreWeb3forms = (nombre: string) => nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     campos.forEach(([nombre, valor]) => web3formsPayload.append(nombreWeb3forms(nombre), valor));
 
     // FormSubmit queda de reserva por si Web3Forms falla.
