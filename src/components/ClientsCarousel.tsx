@@ -1,30 +1,99 @@
 import { useState } from "react";
 
-type LogoSize = "sm" | "md" | "lg" | "xl";
+type LogoSize = "xs" | "sm" | "md" | "lg" | "xl";
 type Client = { name: string; logo: string | null; size?: LogoSize };
 
 const SIZE_CLASSES: Record<LogoSize, string> = {
-  sm: "h-14 md:h-16",
-  md: "h-16 md:h-20",
-  lg: "h-20 md:h-28",
-  xl: "h-24 md:h-32",
+  // xs: logos recortados al borde (sin aire alrededor), para que no se coman a los demás
+  xs: "h-10 md:h-12",
+  sm: "h-16 md:h-20",
+  md: "h-20 md:h-24",
+  lg: "h-24 md:h-32",
+  xl: "h-28 md:h-36",
 };
-
-const CLIENTS: Client[] = [
-  { name: "La Roca Village", logo: "/logos/la-roca-village.png" },
-  { name: "Corso Iluzione", logo: "/logos/corso-iluzione.png", size: "lg" },
-  { name: "Discobus Barcelona", logo: "/logos/discobus-barcelona.png", size: "lg" },
-  { name: "Coca-Cola", logo: "/logos/coca-cola.png" },
-  { name: "Bacardí", logo: "/logos/bacardi.png", size: "lg" },
-  { name: "Casa Club", logo: "/logos/casa-club.png", size: "sm" },
-  { name: "El Secret de Vilassar", logo: "/logos/el-secret-vilassar.png", size: "xl" },
-  { name: "Bodas.net", logo: "/logos/bodas-net.png" },
-];
 
 // Copias de la lista que forman la cinta. La animación desplaza exactamente
 // una copia (-25% de la pista), así que el salto de vuelta es invisible.
 // Con 4 copias siempre queda cinta de sobra para cubrir pantallas anchas.
 const COPIES = 4;
+
+const CLIENTS: Client[] = [
+  { name: "La Roca Village", logo: "/logos/la-roca-village.png" },
+  { name: "Discobus Barcelona", logo: "/logos/discobus-barcelona.png", size: "lg" },
+  { name: "Kadora", logo: "/logos/kadora.webp", size: "xs" },
+  { name: "Coca-Cola", logo: "/logos/coca-cola.png" },
+  { name: "Mobster's Barcelona", logo: "/logos/mobsters.webp", size: "xs" },
+  { name: "Bodas.net", logo: "/logos/bodas-net.png" },
+  { name: "Club Natació Terrassa", logo: "/logos/club-natacio-terrassa.webp", size: "xs" },
+  { name: "Bacardí", logo: "/logos/bacardi.png", size: "lg" },
+  { name: "Corso Iluzione", logo: "/logos/corso-iluzione.png", size: "lg" },
+  { name: "Poupée", logo: "/logos/poupee.webp", size: "xs" },
+  { name: "Messika Paris", logo: "/logos/messika.webp", size: "xs" },
+  { name: "Caprinos", logo: "/logos/caprinos.webp", size: "sm" },
+  { name: "El Secret de Vilassar", logo: "/logos/el-secret-vilassar.png", size: "xl" },
+  { name: "BBVA", logo: "/logos/bbva.webp", size: "xs" },
+  { name: "Veolia", logo: "/logos/veolia.webp", size: "xs" },
+  { name: "RobSurgical", logo: "/logos/robsurgical.webp", size: "xs" },
+  { name: "Prosegur", logo: "/logos/prosegur.webp", size: "xs" },
+  { name: "Forcadell", logo: "/logos/forcadell.webp", size: "xs" },
+  { name: "Club Natació Catalunya", logo: "/logos/club-natacio-catalunya.webp", size: "sm" },
+  { name: "Hospital de Sant Pau", logo: "/logos/sant-pau.webp", size: "sm" },
+];
+
+// Cifras del equipo (Lucas + DJ socio, con su permiso): CRM desde junio 2026 + historial del socio.
+// Sin año porque incluyen eventos de antes de 2026. Reseñas = las de Google, solo de Extradivertion.
+const STATS: { icon: string; value: string; label: string }[] = [
+  { icon: "🎉", value: "+400", label: "eventos realizados" },
+  { icon: "💍", value: "+100", label: "bodas" },
+  { icon: "🎂", value: "+110", label: "cumpleaños" },
+  { icon: "🥂", value: "+70", label: "fiestas privadas" },
+  { icon: "💼", value: "+60", label: "eventos de empresa" },
+  { icon: "🎧", value: "+60", label: "sesiones en locales" },
+  { icon: "⭐", value: "+40", label: "reseñas de 5 estrellas" },
+];
+
+function StatsStrip() {
+  return (
+    <div className="relative overflow-hidden pb-4 pt-3 md:pb-5 md:pt-4" aria-label="Eventos realizados">
+      <div
+        className="flex w-max animate-clients-scroll"
+        style={{ animationDirection: "reverse", animationDuration: "30s" }}
+      >
+        {Array.from({ length: COPIES }, (_, copy) => (
+          <ul
+            key={copy}
+            className="flex shrink-0 list-none items-center gap-5 pr-5 md:gap-7 md:pr-7"
+            aria-hidden={copy > 0}
+          >
+            {STATS.map((stat) => (
+              <li key={stat.label} className="flex shrink-0 items-center gap-2.5 md:gap-3">
+                <span
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-100 text-lg md:h-14 md:w-14 md:text-2xl"
+                  aria-hidden="true"
+                >
+                  {stat.icon}
+                </span>
+                <span className="whitespace-nowrap text-lg font-extrabold tracking-tight text-slate-800 md:text-[1.7rem]">
+                  <span className="text-sky-600">{stat.value}</span> {stat.label}
+                </span>
+                <span className="ml-5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 md:ml-7" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white to-transparent md:w-24"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent md:w-24"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
 
 function ClientLogo({ client }: { client: Client }) {
   const [failed, setFailed] = useState(false);
@@ -71,8 +140,11 @@ export default function ClientsCarousel() {
         aria-hidden="true"
       />
 
+      <StatsStrip />
+
       <div className="relative overflow-hidden">
-        <div className="flex w-max animate-clients-scroll">
+        {/* 20 logos: más lento que antes para que se puedan leer */}
+        <div className="flex w-max animate-clients-scroll" style={{ animationDuration: "55s" }}>
           {Array.from({ length: COPIES }, (_, copy) => (
             <ul
               key={copy}
