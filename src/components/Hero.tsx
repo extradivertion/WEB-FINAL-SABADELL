@@ -36,10 +36,8 @@ export default function Hero({ pageConfig }: { pageConfig: PageConfig }) {
       <div className="absolute inset-0 bg-gradient-to-br from-slate-950/60 via-slate-950/38 to-slate-950/30" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_28%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(125,211,252,0.08),transparent_32%)]" />
-      {/* Oscurece el pie de la foto para que la tarjeta blanca de abajo destaque limpia */}
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-slate-950/70 md:h-56" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 pb-14 pt-10 md:px-6 md:pt-[clamp(1.5rem,5vh,3.5rem)] md:pb-[clamp(4rem,8vh,5rem)]">
+      <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-8 md:px-6 md:pt-[clamp(1.5rem,5vh,3.5rem)] md:pb-[clamp(4rem,8vh,5rem)]">
         <div className="mx-auto max-w-5xl text-center">
           <h1
             className="text-[40px] min-[380px]:text-[46px] font-display uppercase leading-[0.9] tracking-[0.005em] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.35)] sm:text-6xl md:text-[clamp(3.25rem,min(7.6vw,13.5vh),7rem)]"
