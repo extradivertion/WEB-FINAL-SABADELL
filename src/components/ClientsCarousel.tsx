@@ -45,7 +45,7 @@ const CLIENTS: Client[] = [
 const STATS: { icon: string; value: string; label: string }[] = [
   { icon: "🥂", value: "+70", label: "fiestas privadas" },
   { icon: "💍", value: "+100", label: "bodas" },
-  { icon: "⭐", value: "Reseñas", label: "verificadas en Google" },
+  { icon: "⭐", value: "5 estrellas", label: "en Google" },
   { icon: "🎂", value: "+110", label: "cumpleaños" },
   { icon: "💼", value: "+60", label: "eventos de empresa" },
   { icon: "🎧", value: "+60", label: "sesiones en locales" },
