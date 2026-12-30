@@ -37,7 +37,7 @@ export default function Hero({ pageConfig }: { pageConfig: PageConfig }) {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_28%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(125,211,252,0.08),transparent_32%)]" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-14 md:px-6 md:pt-[clamp(1.5rem,5vh,3.5rem)] md:pb-[clamp(3rem,6vh,4rem)]">
+      <div className="relative mx-auto w-full max-w-7xl px-4 pb-24 pt-20 md:px-6 md:pt-[clamp(1.5rem,5vh,3.5rem)] md:pb-[clamp(4rem,8vh,5rem)]">
         <div className="mx-auto max-w-5xl text-center">
           <h1
             className="text-[46px] font-display uppercase leading-[0.9] tracking-[0.005em] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.35)] sm:text-6xl md:text-[clamp(3.25rem,min(7.6vw,13.5vh),7rem)]"
@@ -48,7 +48,7 @@ export default function Hero({ pageConfig }: { pageConfig: PageConfig }) {
             </span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-4xl text-lg font-semibold leading-7 text-slate-100 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] sm:text-2xl md:mt-[clamp(0.75rem,2.5vh,1.75rem)] md:text-[clamp(1.25rem,min(2.4vw,3.7vh),2.15rem)] md:leading-tight">
+          <p className="mx-auto mt-7 max-w-4xl text-lg font-semibold leading-7 text-slate-100 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] sm:text-2xl md:mt-[clamp(0.75rem,2.5vh,1.75rem)] md:text-[clamp(1.25rem,min(2.4vw,3.7vh),2.15rem)] md:leading-tight">
             {subtitleTail ? (
               <>
                 <span className="text-sky-200/90">
@@ -62,7 +62,7 @@ export default function Hero({ pageConfig }: { pageConfig: PageConfig }) {
             )}
           </p>
 
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap sm:gap-5 md:mt-[clamp(2.5rem,4.8vh,3rem)]">
+          <div className="mt-10 flex flex-col justify-center gap-5 sm:flex-row sm:flex-wrap sm:gap-5 md:mt-[clamp(2.5rem,4.8vh,3rem)]">
             <CtaButton href="#formulario" size="xl" variant="solid-invert" pulse className="w-full sm:w-auto">
               <InstantReplyBadge />
               <LightningIcon />

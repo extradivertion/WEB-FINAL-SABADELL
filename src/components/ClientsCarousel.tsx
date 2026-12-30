@@ -54,7 +54,7 @@ const STATS: { icon: string; value: string; label: string }[] = [
 
 function StatsStrip() {
   return (
-    <div className="relative overflow-hidden pb-4 pt-3 md:pb-5 md:pt-4" aria-label="Eventos realizados">
+    <div className="relative overflow-hidden pb-5 pt-4 md:pb-6 md:pt-5" aria-label="Eventos realizados">
       <div
         className="flex w-max animate-clients-scroll"
         style={{ animationDirection: "reverse", animationDuration: "30s" }}
