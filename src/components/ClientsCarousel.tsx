@@ -43,10 +43,10 @@ const CLIENTS: Client[] = [
 // Cifras del equipo (Lucas + DJ socio, con su permiso): CRM desde junio 2026 + historial del socio.
 // Sin año porque incluyen eventos de antes de 2026. Reseñas = las de Google, solo de Extradivertion.
 const STATS: { icon: string; value: string; label: string }[] = [
-  { icon: "🎂", value: "+110", label: "cumpleaños" },
+  { icon: "🥂", value: "+70", label: "fiestas privadas" },
   { icon: "💍", value: "+100", label: "bodas" },
   { icon: "⭐", value: "+40", label: "reseñas de 5 estrellas" },
-  { icon: "🥂", value: "+70", label: "fiestas privadas" },
+  { icon: "🎂", value: "+110", label: "cumpleaños" },
   { icon: "💼", value: "+60", label: "eventos de empresa" },
   { icon: "🎧", value: "+60", label: "sesiones en locales" },
   { icon: "🎉", value: "+400", label: "eventos realizados" },
