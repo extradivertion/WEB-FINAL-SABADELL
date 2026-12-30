@@ -43,13 +43,13 @@ const CLIENTS: Client[] = [
 // Cifras del equipo (Lucas + DJ socio, con su permiso): CRM desde junio 2026 + historial del socio.
 // Sin año porque incluyen eventos de antes de 2026. Reseñas = las de Google, solo de Extradivertion.
 const STATS: { icon: string; value: string; label: string }[] = [
-  { icon: "🎉", value: "+400", label: "eventos realizados" },
-  { icon: "💍", value: "+100", label: "bodas" },
   { icon: "🎂", value: "+110", label: "cumpleaños" },
+  { icon: "💍", value: "+100", label: "bodas" },
+  { icon: "⭐", value: "+40", label: "reseñas de 5 estrellas" },
   { icon: "🥂", value: "+70", label: "fiestas privadas" },
   { icon: "💼", value: "+60", label: "eventos de empresa" },
   { icon: "🎧", value: "+60", label: "sesiones en locales" },
-  { icon: "⭐", value: "+40", label: "reseñas de 5 estrellas" },
+  { icon: "🎉", value: "+400", label: "eventos realizados" },
 ];
 
 function StatsStrip() {
@@ -57,7 +57,7 @@ function StatsStrip() {
     <div className="relative overflow-hidden pb-3 pt-4 md:pb-6 md:pt-5" aria-label="Eventos realizados">
       <div
         className="flex w-max animate-clients-scroll"
-        style={{ animationDirection: "reverse", animationDuration: "30s" }}
+        style={{ animationDuration: "30s" }}
       >
         {Array.from({ length: COPIES }, (_, copy) => (
           <ul
@@ -127,7 +127,7 @@ export default function ClientsCarousel() {
 
       <div className="relative overflow-hidden">
         {/* 20 logos: más lento que antes para que se puedan leer */}
-        <div className="flex w-max animate-clients-scroll" style={{ animationDuration: "55s" }}>
+        <div className="flex w-max animate-clients-scroll" style={{ animationDirection: "reverse", animationDuration: "55s" }}>
           {Array.from({ length: COPIES }, (_, copy) => (
             <ul
               key={copy}
