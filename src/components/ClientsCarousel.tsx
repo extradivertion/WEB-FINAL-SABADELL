@@ -123,20 +123,6 @@ export default function ClientsCarousel() {
       className="relative z-10 -mt-px w-full bg-white pb-4 pt-1 md:pb-8 md:pt-2"
       aria-label="Marcas y espacios donde ha pinchado Extradivertion"
     >
-      {/*
-        Fundido de entrada desde el hero, suave: curva en S (smoothstep) en 11
-        pasos para que no se note dónde empieza ni dónde acaba, y debajo un
-        desenfoque que también entra poco a poco, como si la foto se disolviera.
-      */}
-      <div
-        className="pointer-events-none absolute inset-x-0 -top-24 h-24 backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,transparent,black_85%)] md:-top-[22vh] md:h-[22vh]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 -top-24 h-24 bg-[linear-gradient(to_bottom,rgba(255,255,255,0)_0%,rgba(255,255,255,0.028)_10%,rgba(255,255,255,0.104)_20%,rgba(255,255,255,0.216)_30%,rgba(255,255,255,0.352)_40%,rgba(255,255,255,0.5)_50%,rgba(255,255,255,0.648)_60%,rgba(255,255,255,0.784)_70%,rgba(255,255,255,0.896)_80%,rgba(255,255,255,0.972)_90%,rgba(255,255,255,1)_100%)] md:-top-[22vh] md:h-[22vh]"
-        aria-hidden="true"
-      />
-
       <StatsStrip />
 
       <div className="relative overflow-hidden">

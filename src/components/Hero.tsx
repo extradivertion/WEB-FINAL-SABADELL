@@ -37,7 +37,23 @@ export default function Hero({ pageConfig }: { pageConfig: PageConfig }) {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_28%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(125,211,252,0.08),transparent_32%)]" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-8 md:px-6 md:pt-[clamp(1.5rem,5vh,3.5rem)] md:pb-[clamp(4rem,8vh,5rem)]">
+      {/*
+        Fundido hacia los banners, suave. Va DENTRO del hero y antes del
+        contenido, así los botones siempre quedan por encima y nunca se lavan.
+        curva en S (smoothstep) en 11
+        pasos para que no se note dónde empieza ni dónde acaba, y debajo un
+        desenfoque que también entra poco a poco, como si la foto se disolviera.
+      */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,transparent,black_85%)] md:h-[clamp(5rem,12vh,8rem)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_bottom,rgba(255,255,255,0)_0%,rgba(255,255,255,0.028)_10%,rgba(255,255,255,0.104)_20%,rgba(255,255,255,0.216)_30%,rgba(255,255,255,0.352)_40%,rgba(255,255,255,0.5)_50%,rgba(255,255,255,0.648)_60%,rgba(255,255,255,0.784)_70%,rgba(255,255,255,0.896)_80%,rgba(255,255,255,0.972)_90%,rgba(255,255,255,1)_100%)] md:h-[clamp(5rem,12vh,8rem)]"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-8 md:px-6 md:pt-[clamp(1.5rem,5vh,3.5rem)] md:pb-[clamp(5rem,9vh,6rem)]">
         <div className="mx-auto max-w-5xl text-center">
           <h1
             className="text-[40px] min-[380px]:text-[46px] font-display uppercase leading-[0.9] tracking-[0.005em] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.35)] sm:text-6xl md:text-[clamp(3.25rem,min(7.6vw,13.5vh),7rem)]"
