@@ -23,8 +23,8 @@ export default function Hero({ pageConfig }: { pageConfig: PageConfig }) {
           loading="eager"
           decoding={index === 0 ? "sync" : "async"}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-            index === currentImage ? "opacity-100" : "opacity-0"
-          }`}
+            pageConfig.path === "/" ? (index === 0 ? "md:object-[center_72%]" : "md:object-[center_64%]") : ""
+          } ${index === currentImage ? "opacity-100" : "opacity-0"}`}
         />
       ))}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-950/60 via-slate-950/38 to-slate-950/30" />
