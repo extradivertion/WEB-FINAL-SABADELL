@@ -5,11 +5,11 @@ type Client = { name: string; logo: string | null; size?: LogoSize };
 
 const SIZE_CLASSES: Record<LogoSize, string> = {
   // xs: logos recortados al borde (sin aire alrededor), para que no se coman a los demás
-  xs: "h-10 md:h-12",
-  sm: "h-16 md:h-20",
-  md: "h-20 md:h-24",
-  lg: "h-24 md:h-32",
-  xl: "h-28 md:h-36",
+  xs: "h-9 md:h-12",
+  sm: "h-14 md:h-20",
+  md: "h-16 md:h-24",
+  lg: "h-20 md:h-32",
+  xl: "h-24 md:h-36",
 };
 
 // Copias de la lista que forman la cinta. La animación desplaza exactamente
@@ -54,7 +54,7 @@ const STATS: { icon: string; value: string; label: string }[] = [
 
 function StatsStrip() {
   return (
-    <div className="relative overflow-hidden pb-5 pt-4 md:pb-6 md:pt-5" aria-label="Eventos realizados">
+    <div className="relative overflow-hidden pb-3 pt-4 md:pb-6 md:pt-5" aria-label="Eventos realizados">
       <div
         className="flex w-max animate-clients-scroll"
         style={{ animationDirection: "reverse", animationDuration: "30s" }}
@@ -120,23 +120,12 @@ function ClientLogo({ client }: { client: Client }) {
 export default function ClientsCarousel() {
   return (
     <section
-      className="relative z-10 -mt-5 w-full bg-white pb-6 pt-1 md:-mt-6 md:pb-8 md:pt-2"
+      className="relative z-10 -mt-7 w-full rounded-t-[1.75rem] bg-white pb-4 pt-1 shadow-[0_-20px_45px_-15px_rgba(2,6,23,0.6)] md:-mt-10 md:rounded-t-[2.75rem] md:pb-8 md:pt-3"
       aria-label="Marcas y espacios donde ha pinchado Extradivertion"
     >
-      {/*
-        Fundido de entrada desde el hero. El degradado no es lineal: arranca
-        casi invisible y sube de golpe al final, que es como el ojo espera que
-        se disuelva una foto. Un fundido lineal deja un borde perceptible justo
-        donde empieza.
-      */}
+      {/* Brillo fino en el borde de la tarjeta: separa foto y banners sin difuminado */}
       <div
-        className="pointer-events-none absolute inset-x-0 -top-24 h-24 bg-[linear-gradient(to_bottom,rgba(255,255,255,0)_0%,rgba(255,255,255,0.05)_26%,rgba(255,255,255,0.18)_46%,rgba(255,255,255,0.45)_64%,rgba(255,255,255,0.78)_80%,rgba(255,255,255,0.95)_91%,rgb(255,255,255)_100%)] md:-top-[15vh] md:h-[15vh]"
-        aria-hidden="true"
-      />
-
-      {/* Halo de luz en la costura: el hero parece iluminar la cinta desde detrás */}
-      <div
-        className="pointer-events-none absolute -top-24 left-1/2 h-24 w-[85%] -translate-x-1/2 rounded-[50%] bg-sky-200/25 blur-3xl md:-top-[14vh] md:h-[14vh] md:w-[70%]"
+        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/70 to-transparent md:inset-x-40"
         aria-hidden="true"
       />
 
